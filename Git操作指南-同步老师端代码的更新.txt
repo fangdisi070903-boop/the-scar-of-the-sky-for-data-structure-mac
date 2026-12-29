@@ -1,0 +1,78 @@
+天之痕 · Git 操作指南
+同步老师的更新，保留自己的作业
+
+ VS Code 终端中逐行执行以下命令。如未安装 Git，可先运行 xcode-select --install。
+如果已经克隆了自己的 Fork，进入项目目录，从第二节开始。
+
+一、第一次获取课程代码
+
+1. 登录 Gitee，打开老师的仓库，点击「Fork」，选择自己的账号。
+   https://gitee.com/cjpwanglei11/the-scar-of-the-sky-for-data-structure-mac
+
+2. 在自己的仓库页面复制 HTTPS 克隆地址。在终端切换到准备存放项目的目录。
+   把下面的“你的用户名”换成自己的 Gitee 用户名。
+
+   git clone https://gitee.com/你的用户名/the-scar-of-the-sky-for-data-structure-mac.git
+   cd the-scar-of-the-sky-for-data-structure-mac
+
+
+二、连接老师的仓库（每个克隆目录只需配置一次）
+执行下面两句指令：
+
+   git remote add upstream https://gitee.com/cjpwanglei11/the-scar-of-the-sky-for-data-structure-mac.git
+
+   git remote -v
+
+   检查结果中，origin 是你的仓库，upstream 是老师的仓库。
+
+   如果提示 remote upstream already exists，检查地址即可，不用重复添加。
+
+
+三、同步老师侧代码流程
+
+   执行下面指令，拉取老师的 main 分支，把更新合并到本地。
+
+   git pull --no-rebase --no-edit upstream main
+
+   显示 Already up to date 表示已包含老师的最新提交。
+   如果出现 CONFLICT，先按第四节处理。如果出现其他错误，先停下并保留报错信息。
+
+四、作业提交流程
+
+1. 修改代码。
+   有两种方法写代码：
+   (1) 在网页编辑器中写代码，等页面显示“已保存到 .c 文件”。*（会自动保存);
+   (2) 在VSC中找到源文件写代码。
+
+
+2. 提交自己的作业。以第 02 题为例，请按实际修改的文件和题号调整命令。
+
+   git add linked_list/linked_list.c
+   git commit -m "完成第02题 初得宝物"
+   git push origin main
+
+
+五、遇到合并冲突怎么办
+
+   git status
+
+   找到标为 both modified 的文件，用 VS Code 打开。当前更改是你的本地内容，
+   传入更改来自老师的仓库。逐段核对，保留自己的解题代码和老师的必要更新。
+   删除冲突标记 <<<<<<<、=======、>>>>>>>，保存后检查代码。
+
+   以 linked_list/linked_list.c 发生冲突为例，解决一个文件就添加一个文件。
+
+   git add linked_list/linked_list.c
+   git status
+
+   所有冲突都解决后，完成合并，再回到第三节第 4 步。
+
+   git commit -m "合并老师的更新并解决冲突"
+
+   如果拿不准如何合并，可在本次合并尚未提交时执行下面的命令，撤销本次合并。
+   之前已提交的作业会保留。请把 git status 的输出和报错截图发给老师。
+
+   git merge --abort
+
+   如果推送被拒绝，请先检查自己的远程仓库是否有其他电脑提交的更新。
+   不要使用 git push --force 强行覆盖远程作业。

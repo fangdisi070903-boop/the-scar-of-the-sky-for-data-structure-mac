@@ -1,0 +1,7 @@
+game/classroom.part* binary
+game/*.js text eol=lf
+game/*.webp binary
+game/leixia/*.webp binary
+game/media/** binary
+game/leixia/*.mp3 binary
+*.command text eol=lf
